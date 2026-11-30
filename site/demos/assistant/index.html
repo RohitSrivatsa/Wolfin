@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -107,7 +108,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="chat__head"><span class="chat__av" aria-hidden="true"></span><div><b>Harbour Dental assistant</b><span>Replies instantly, day or night</span></div></div>
       <div class="msgs" id="msgs" aria-live="polite"></div>
       <div class="quick" id="quick"></div>
-      <form class="compose" id="compose" autocomplete="off"><label class="visually-hidden" for="say">Type a message</label><input id="say" placeholder="Ask anything, e.g. are you open Saturday?" maxlength="120"><button class="btn btn--ink" type="submit">Send</button></form>
+      <form method="post" class="compose" id="compose" autocomplete="off"><label class="visually-hidden" for="say">Type a message</label><input id="say" placeholder="Ask anything, e.g. are you open Saturday?" maxlength="120"><button class="btn btn--ink" type="submit">Send</button></form>
     </div>
     <div class="panel panel--deep log">
       <span class="panel__label">Below the waterline · what the assistant does</span>

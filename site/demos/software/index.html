@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -131,7 +132,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="app__main">
       <div class="view" id="v-jobs" role="tabpanel" aria-labelledby="t-jobs">
         <div class="app__top"><h2>This week's jobs</h2>
-          <form class="addjob" id="addjob" autocomplete="off"><label class="visually-hidden" for="jobname">New job</label><input id="jobname" placeholder="New job, e.g. Boiler service · Chen" maxlength="44"><button class="btn btn--ink" type="submit">Add job</button></form>
+          <form method="post" class="addjob" id="addjob" autocomplete="off"><label class="visually-hidden" for="jobname">New job</label><input id="jobname" placeholder="New job, e.g. Boiler service · Chen" maxlength="44"><button class="btn btn--ink" type="submit">Add job</button></form>
         </div>
         <div class="stats"><div class="stat"><strong id="c-new">0</strong><span>to start</span></div><div class="stat"><strong id="c-prog">0</strong><span>in progress</span></div><div class="stat"><strong id="c-done">0</strong><span>done this week</span></div></div>
         <div class="board">

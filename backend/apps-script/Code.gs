@@ -11,6 +11,7 @@
 
 var DEFAULT_NOTIFY = 'admin@wolfinn.org';
 var CONTACT_LIMIT_PER_HOUR = 40;
+var MAX_BODY_CHARS = 20000;   // a full form is well under this; anything bigger is not a person
 
 /* -------------------------------------------------------------- routing -- */
 function doGet() {
@@ -18,11 +19,13 @@ function doGet() {
 }
 
 function doPost(e) {
-  var body;
-  try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); }
-  catch (err) { return json_({ ok: false, error: 'bad_request' }); }
+  var raw = (e && e.postData && e.postData.contents) || '{}', body;
+  if (raw.length > MAX_BODY_CHARS) { warn_('oversized_request', { chars: raw.length }); return json_({ ok: false, error: 'bad_request' }); }
+  try { body = JSON.parse(raw); }
+  catch (err) { warn_('bad_json', {}); return json_({ ok: false, error: 'bad_request' }); }
   try {
     if (body.action === 'contact') return json_(handleContact_(body));
+    warn_('unknown_action', { action: String(body.action).slice(0, 40) });
     return json_({ ok: false, error: 'unknown_action' });
   } catch (err) {
     console.error(err);
@@ -32,15 +35,15 @@ function doPost(e) {
 
 /* -------------------------------------------------------------- contact -- */
 function handleContact_(b) {
-  if (b.website) return { ok: true };                       // honeypot: bots fill hidden fields
-  if (!underLimit_('contact', CONTACT_LIMIT_PER_HOUR)) return { ok: false, error: 'busy' };
-  var name = clean_(b.name, 80), email = clean_(b.email, 120), biz = clean_(b.business, 120);
-  var message = clean_(b.message, 6000), source = clean_(b.source, 40) || 'contact form';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'email' };
+  if (b.website) { warn_('honeypot', {}); return { ok: true }; }   // bots fill hidden fields; pretend it worked
+  if (!underLimit_('contact', CONTACT_LIMIT_PER_HOUR)) { warn_('rate_limited', {}); return { ok: false, error: 'busy' }; }
+  var name = line_(b.name, 80), email = line_(b.email, 120), biz = line_(b.business, 120);
+  var message = clean_(b.message, 6000), source = line_(b.source, 40) || 'contact form';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { warn_('invalid_email', {}); return { ok: false, error: 'email' }; }
   if (!message) return { ok: false, error: 'empty' };
 
   var to = prop_('NOTIFY_EMAIL') || DEFAULT_NOTIFY;
-  var subject = clean_(b.subject, 140) || ('New enquiry from ' + (name || email));
+  var subject = line_(b.subject, 140) || ('New enquiry from ' + (name || email));
   var text = [
     'From: ' + (name || '(no name)') + ' <' + email + '>',
     biz ? 'Business: ' + biz : null,
@@ -59,6 +62,10 @@ function json_(obj) {
 }
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }
 function clean_(v, max) { return String(v == null ? '' : v).replace(/\u0000/g, '').trim().slice(0, max); }
+// one-line fields (name, email, subject...) can never carry a line break into the email headers
+function line_(v, max) { return clean_(String(v == null ? '' : v).replace(/[\r\n]+/g, ' '), max); }
+// suspicious requests show in Apps Script -> Executions (no visitor content is logged)
+function warn_(what, detail) { console.warn(JSON.stringify({ suspicious: what, detail: detail, at: new Date().toISOString() })); }
 function underLimit_(kind, perHour) {
   var cache = CacheService.getScriptCache();
   var k = 'rate_' + kind + '_' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH');
