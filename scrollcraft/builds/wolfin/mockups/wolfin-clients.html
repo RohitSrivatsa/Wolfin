@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wolfinn Clients page: four mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Pin-up board of four directions for /clients/. Logos are placeholder wordmarks; swap for real files. */
+:root{
+  --bg:#F1F0EC;--card:#fff;--line:#D6D4CE;--soft:#5E636B;
+  --sky:#fff;--ink:#0B0D11;--ink-2:#4A4D53;--ink-3:#75787D;--moon:#F27A2E;--moon-text:#B04712;
+  --tide:#0E3A42;--deep:#032A31;--mist:#D3E3E5;--moon-water:#FF8A3D;
+  --ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.65,0,.35,1);
+  --sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+em,i{font-style:normal}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);padding:0 max(16px,4vw) 5rem}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
+.board-head{max-width:1180px;margin:0 auto;padding:3rem 0 2rem;border-bottom:1px solid var(--line)}
+.board-head h1{font-weight:600;letter-spacing:-.02em;font-size:clamp(1.8rem,3vw,2.4rem)}
+.board-head p{color:var(--soft);max-width:62ch;margin-top:.5rem}
+.opt{max-width:1180px;margin:3.5rem auto 0}
+.opt-label{display:flex;gap:1rem;align-items:baseline;margin-bottom:.4rem}
+.opt-label b{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--moon-text)}
+.opt-label h2{font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.opt-note{color:var(--soft);max-width:70ch;margin-bottom:1.2rem}
+.opt-note strong{color:var(--ink);font-weight:500}
+.frame{background:var(--sky);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 12px 40px -24px rgba(0,0,0,.25)}
+.chrome{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid #eee;background:#fafafa}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#ddd}
+.chrome span{margin-left:12px;font:500 .72rem var(--mono);color:var(--ink-3)}
+.page{padding:clamp(28px,5vw,64px)}
+.lab{font:500 .78rem var(--mono);color:var(--moon-text)}
+.page h3{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:.4rem 0 .8rem}
+.lede{color:var(--ink-2);max-width:56ch}
+
+/* Placeholder logos: wordmarks standing in for real SVG/PNG files */
+.logo{font-weight:700;letter-spacing:-.02em;font-size:1.25rem;line-height:1;display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}
+.logo::before{content:"";width:1em;height:1em;background:currentColor;border-radius:var(--r,50%);flex:none}
+.l2{--r:2px;font-family:var(--mono);font-weight:500}
+.l3{--r:0 50% 50% 50%;letter-spacing:.04em;font-weight:600}
+.l4{--r:4px;font-weight:500}
+.l5{--r:50% 0;font-weight:700;letter-spacing:-.04em}
+.l6{--r:30%;font-weight:600}
+
+/* A. Logo wall */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));border-top:1px solid #E6E7E9;border-left:1px solid #E6E7E9;margin-top:2.5rem}
+.wall a{aspect-ratio:3/2;border-right:1px solid #E6E7E9;border-bottom:1px solid #E6E7E9;display:grid;place-items:center;position:relative;color:#9A9DA2;transition:color .3s var(--ease)}
+.wall a small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:500 .72rem var(--mono);color:var(--ink-3);opacity:0;transform:translateY(4px);transition:.3s var(--ease)}
+.wall a:hover,.wall a:focus-visible{color:var(--ink)}
+.wall a:hover small,.wall a:focus-visible small{opacity:1;transform:none}
+
+/* B. Index rows (same pattern as Services) */
+.rows{list-style:none;padding:0;margin-top:2.5rem;border-top:1px solid #E6E7E9}
+.rows a{display:grid;grid-template-columns:minmax(180px,260px) 1fr auto;gap:1.5rem;align-items:center;padding:1.4rem 1rem;border-bottom:1px solid #E6E7E9;position:relative;isolation:isolate;overflow:hidden;transition:color .4s var(--ease-io)}
+.rows a::after{content:"";position:absolute;inset:0;background:var(--tide);transform:scaleY(0);transform-origin:bottom;transition:transform .62s var(--ease-io);z-index:-1}
+.rows a:hover,.rows a:focus-visible{color:var(--mist)}
+.rows a:hover::after,.rows a:focus-visible::after{transform:scaleY(1)}
+.rows .what{color:var(--ink-2);transition:color .4s}
+.rows a:hover .what,.rows a:focus-visible .what{color:var(--mist)}
+.rows .url{font:500 .8rem var(--mono);color:var(--moon-text);transition:color .4s}
+.rows a:hover .url,.rows a:focus-visible .url{color:var(--moon-water)}
+@media (max-width:720px){.rows a{grid-template-columns:1fr;gap:.4rem}}
+
+/* C. Under the waterline */
+.water{background:linear-gradient(var(--tide),var(--deep));color:var(--mist);position:relative}
+.water .lab{color:var(--moon-water)}
+.water h3{color:#fff}
+.water .lede{color:var(--mist)}
+.wave{display:block;width:100%;height:40px;background:var(--sky)}
+.wave path{fill:var(--tide)}
+.float{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:3rem 2rem;margin-top:3rem}
+.float a{display:flex;flex-direction:column;gap:.7rem;color:#fff;opacity:.82;transition:opacity .3s,transform .4s var(--ease)}
+.float a small{font:500 .74rem var(--mono);color:var(--mist);border-top:1px solid rgba(211,227,229,.25);padding-top:.6rem}
+.float a:hover,.float a:focus-visible{opacity:1;transform:translateY(-3px)}
+.float a:hover small{color:var(--moon-water)}
+
+/* D. Featured + the rest */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.5rem;border-top:2px solid var(--moon)}
+.feat a{padding:2rem 1.5rem 1.6rem 0;display:flex;flex-direction:column;gap:2.2rem;border-right:1px solid #E6E7E9;padding-left:1.5rem}
+.feat a:first-child{padding-left:0}
+.feat a:last-child{border-right:0}
+.feat .logo{font-size:1.9rem}
+.feat p{color:var(--ink-2);font-size:.95rem}
+.feat small,.rest small{font:500 .76rem var(--mono);color:var(--moon-text)}
+.feat a:hover .logo,.feat a:focus-visible .logo{color:var(--tide)}
+@media (max-width:820px){.feat{grid-template-columns:1fr}.feat a{border-right:0;border-bottom:1px solid #E6E7E9;padding-left:0}}
+.rest-h{font:500 .78rem var(--mono);color:var(--ink-3);margin:3rem 0 1rem}
+.rest{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center}
+.rest a{display:flex;align-items:baseline;gap:.6rem;color:#8A8D92;transition:color .25s}
+.rest .logo{font-size:1rem}
+.rest a:hover,.rest a:focus-visible{color:var(--ink)}
+
+.cta{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #E6E7E9;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:var(--ink-2)}
+.water .cta{border-color:rgba(211,227,229,.2);color:var(--mist)}
+.btn{background:var(--moon);color:#0B0D11;font-weight:600;padding:.7rem 1.2rem;border-radius:999px;font-size:.92rem}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="board-head">
+  <h1>Clients page: four directions</h1>
+  <p>New page at <code>/clients/</code>: every client logo, each one linking to the client's website. Logos and names below are placeholders. Hover or tab through each mockup to see how it behaves.</p>
+</header>
+
+<!-- A -->
+<section class="opt">
+  <div class="opt-label"><b>A</b><h2>Logo wall</h2></div>
+  <p class="opt-note">The plainest version. An even grid with hairline borders. Logos sit in grey so no single brand shouts; on hover the logo goes full colour and the domain appears under it. <strong>Best if you have 12 or more clients.</strong> Mixed logo shapes look tidy because every cell is the same size.</p>
+  <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>wolfinn.org/clients/</span></div>
+    <div class="page">
+      <span class="lab">Clients</span>
+      <h3>Who we work with</h3>
+      <p class="lede">Teams who trusted us with their website, software and day-to-day systems.</p>
+      <div class="wall">
+        <a href="#"><span class="logo">Harbourline</span><small>harbourline.ca</small></a>
+        <a href="#"><span class="logo l2">northfield</span><small>northfield.co</small></a>
+        <a href="#"><span class="logo l3">CEDAR &amp; CO</span><small>cedarandco.com</small></a>
+        <a href="#"><span class="logo l4">Tidewater Dental</span><small>tidewaterdental.ca</small></a>
+        <a href="#"><span class="logo l5">Kestrel</span><small>kestrel.io</small></a>
+        <a href="#"><span class="logo l6">Bluefin Freight</span><small>bluefinfreight.com</small></a>
+        <a href="#"><span class="logo l3">ANTIGONISH ARTS</span><small>antigonisharts.org</small></a>
+        <a href="#"><span class="logo">Saltbox</span><small>saltbox.ca</small></a>
+      </div>
+      <div class="cta"><span>Want to be on this page?</span><a class="btn" href="#">Start a project</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- B -->
+<section class="opt">
+  <div class="opt-label"><b>B</b><h2>Client index (matches Services)</h2></div>
+  <p class="opt-note">One row per client: logo, one line on what we built, and the web address. Rows fill with water on hover, the same move as the Services page, so the site feels like one system. <strong>My pick:</strong> most on-brand, reads well on a phone, and the visible URL makes it obvious each row is a link out.</p>
+  <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>wolfinn.org/clients/</span></div>
+    <div class="page">
+      <span class="lab">Clients</span>
+      <h3>Who we work with</h3>
+      <p class="lede">Each one links to the live site.</p>
+      <ul class="rows">
+        <li><a href="#"><span class="logo">Harbourline</span><span class="what">Website and booking system</span><span class="url">harbourline.ca</span></a></li>
+        <li><a href="#"><span class="logo l2">northfield</span><span class="what">Sales dashboard and reporting</span><span class="url">northfield.co</span></a></li>
+        <li><a href="#"><span class="logo l4">Tidewater Dental</span><span class="what">Website and patient assistant</span><span class="url">tidewaterdental.ca</span></a></li>
+        <li><a href="#"><span class="logo l6">Bluefin Freight</span><span class="what">Invoice automation</span><span class="url">bluefinfreight.com</span></a></li>
+        <li><a href="#"><span class="logo l5">Kestrel</span><span class="what">Custom software</span><span class="url">kestrel.io</span></a></li>
+      </ul>
+      <div class="cta"><span>Want to be next?</span><a class="btn" href="#">Start a project</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="opt">
+  <div class="opt-label"><b>C</b><h2>Under the waterline</h2></div>
+  <p class="opt-note">The whole page drops into the teal water from the logo, with logos in white floating below a wave edge. Bold and memorable, spends the brand's one loud moment here. <strong>Catch:</strong> every logo needs a white (single-colour) version, and brand colours are lost.</p>
+  <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>wolfinn.org/clients/</span></div>
+    <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C150 8 300 8 450 24 S750 40 900 22 S1100 10 1200 20 V40 H0Z"/></svg>
+    <div class="page water">
+      <span class="lab">Clients</span>
+      <h3>Below the surface</h3>
+      <p class="lede">The businesses running on things we built.</p>
+      <div class="float">
+        <a href="#"><span class="logo">Harbourline</span><small>harbourline.ca</small></a>
+        <a href="#"><span class="logo l2">northfield</span><small>northfield.co</small></a>
+        <a href="#"><span class="logo l3">CEDAR &amp; CO</span><small>cedarandco.com</small></a>
+        <a href="#"><span class="logo l4">Tidewater Dental</span><small>tidewaterdental.ca</small></a>
+        <a href="#"><span class="logo l5">Kestrel</span><small>kestrel.io</small></a>
+        <a href="#"><span class="logo l6">Bluefin Freight</span><small>bluefinfreight.com</small></a>
+      </div>
+      <div class="cta"><span>Want to be next?</span><a class="btn" href="#">Start a project</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- D -->
+<section class="opt">
+  <div class="opt-label"><b>D</b><h2>Featured three, then the rest</h2></div>
+  <p class="opt-note">Your three proudest clients get big logos and a sentence each; everyone else sits in a quiet strip of small logos below. <strong>Best if a few clients matter most</strong> or you only have a handful now and will grow the list over time.</p>
+  <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>wolfinn.org/clients/</span></div>
+    <div class="page">
+      <span class="lab">Clients</span>
+      <h3>Who we work with</h3>
+      <div class="feat">
+        <a href="#"><span class="logo">Harbourline</span><p>Rebuilt their website and moved bookings online.</p><small>harbourline.ca</small></a>
+        <a href="#"><span class="logo l4">Tidewater Dental</span><p>Website plus an assistant that answers patients after hours.</p><small>tidewaterdental.ca</small></a>
+        <a href="#"><span class="logo l6">Bluefin Freight</span><p>Invoices that send themselves.</p><small>bluefinfreight.com</small></a>
+      </div>
+      <p class="rest-h">Also working with</p>
+      <div class="rest">
+        <a href="#"><span class="logo l2">northfield</span></a>
+        <a href="#"><span class="logo l3">CEDAR &amp; CO</span></a>
+        <a href="#"><span class="logo l5">Kestrel</span></a>
+        <a href="#"><span class="logo l3">ANTIGONISH ARTS</span></a>
+        <a href="#"><span class="logo">Saltbox</span></a>
+      </div>
+      <div class="cta"><span>Want to be next?</span><a class="btn" href="#">Start a project</a></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
