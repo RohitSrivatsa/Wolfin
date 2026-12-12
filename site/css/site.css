@@ -534,3 +534,16 @@ body .field :is(input, select, textarea):focus { border-color: var(--moon); box-
 .index__row:focus-visible .index__go { color: #FF8A3D; }
 /* small labels stay in JetBrains Mono, but in sentence case: no shouting */
 body :is(.demo-kicker, .panel__label, .facts b, .sig small) { text-transform: none; letter-spacing: 0; font-size: .82rem; }
+/* clients: logo wall. Logos sit in grey and turn to full colour on hover or focus. */
+.logo-wall { list-style: none; margin: 0 auto; padding: 0; max-width: 1280px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); padding: 1px 0 0 1px; }
+.logo-wall a { aspect-ratio: 3 / 2; display: grid; place-items: center; position: relative; padding: 18% 14%; border: 1px solid var(--line); margin: -1px 0 0 -1px; }
+.logo-wall img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter 400ms var(--ease), opacity 400ms var(--ease); }
+.logo-wall small { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 500 .74rem/1 var(--sc-font-mono, "JetBrains Mono", monospace); color: var(--ink-3); opacity: 0; transform: translateY(4px); transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+.logo-wall a:hover img, .logo-wall a:focus-visible img { filter: none; opacity: 1; }
+.logo-wall a:hover small, .logo-wall a:focus-visible small { opacity: 1; transform: none; }
+/* dark: a light tile so brand colours still read */
+:root[data-wf-theme="dark"] .logo-wall a { background: #F2EFEA; }
+:root[data-wf-theme="dark"] .logo-wall small { color: #4A4D53; }
+/* touch has no hover: show logos in colour with their address */
+@media (hover: none) { .logo-wall img { filter: none; opacity: 1; } .logo-wall small { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .logo-wall img, .logo-wall small { transition: none; } }
